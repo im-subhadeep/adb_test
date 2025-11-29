@@ -20,6 +20,8 @@ services:
       - "3000:3000"
     volumes:
       - ${ADBREW_CODEBASE_PATH}:/src
+    environment:
+      - HOST=0.0.0.0
 
   mongo:
     build: .
@@ -30,5 +32,3 @@ services:
     volumes:
       - ${ADBREW_CODEBASE_PATH}/db/:/data/db
     command: /usr/bin/mongod --bind_ip 0.0.0.0
-
-    
